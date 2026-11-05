@@ -1,0 +1,33 @@
+package se.minesweeper.app;
+import javafx.application.Application;
+import javafx.scene.Scene;
+import javafx.scene.layout.VBox;
+import javafx.stage.Stage;
+import se.minesweeper.controller.GameController;
+import se.minesweeper.model.Game;
+import se.minesweeper.view.GameView;
+
+public class MinesweeperApplication extends Application {
+
+    @Override
+    public void start(Stage stage) throws Exception {
+
+        Game game = new Game(9, 9, 10);
+        GameController gameController = new GameController(game);
+        GameView gameView = new GameView(game, gameController);
+
+        VBox root = gameView.createView();
+
+        Scene scene = new Scene(root, 300, 300);
+
+        stage.setTitle("Minesweeper");
+        stage.setScene(scene);
+        stage.show();
+    }
+
+    public static void main(String[] args) {
+        launch(args);
+    }
+
+
+}

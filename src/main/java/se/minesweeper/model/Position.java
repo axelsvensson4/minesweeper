@@ -1,4 +1,4 @@
-package se.minesweeper.enums;
+package se.minesweeper.model;
 
 public record Position(int row, int col) {
 
