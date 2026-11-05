@@ -7,7 +7,7 @@
     <modelVersion>4.0.0</modelVersion>
 
     <groupId>se.skola</groupId>
-    <artifactId>CounterFX</artifactId>
+    <artifactId>Minesweeper</artifactId>
     <version>1.0-SNAPSHOT</version>
 
     <properties>
@@ -47,7 +47,7 @@
                 <artifactId>javafx-maven-plugin</artifactId>
                 <version>0.0.8</version>
                 <configuration>
-                    <mainClass>se.minesweeper.app.Main</mainClass>
+                    <mainClass>se.minesweeper.app.MinesweeperApplication</mainClass>
                 </configuration>
             </plugin>
         </plugins>
