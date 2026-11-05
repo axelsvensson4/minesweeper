@@ -1,20 +1,20 @@
 package se.minesweeper.model;
-import se.minesweeper.enums.Position;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
 
 public class Board {
-
     private Square [][] squaresList;
     private int rows;
     private int cols;
+    private int numberOfMines;
 
-    public Board(int rows, int cols) {
+    protected Board(int rows, int cols, int numberOfMines) {
         this.rows = rows;
         this.cols = cols;
         this.squaresList = new Square[rows][cols];
+        this.numberOfMines = numberOfMines;
 
         for (int i = 0; i < this.rows; i++) {
             for (int j = 0; j < this.cols; j++) {
@@ -38,15 +38,15 @@ public class Board {
 
     /* Funktioner från uppgfiten */
 
-    public void placeMines(int mines) {
+    public void placeMines() {
 
-        if (mines > (this.rows*this.cols)) {
+        if (this.numberOfMines > (this.rows*this.cols)) {
             throw new IllegalArgumentException("Du kan inte placera mer minor än fältet.");
         }
 
         Random random = new Random();
 
-        for (int i = 0; i < mines;) {
+        for (int i = 0; i < this.numberOfMines;) {
             int tempRow = random.nextInt(0, this.rows);
             int tempCol = random.nextInt(0, this.cols);
 
