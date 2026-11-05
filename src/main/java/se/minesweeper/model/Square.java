@@ -2,8 +2,6 @@ package se.minesweeper.model;
 
 public class Square {
 
-    private int row;
-    private int col;
     private boolean mine;
     private boolean flag;
     private boolean revealed;
