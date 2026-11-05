@@ -1,9 +1,12 @@
 package se.minesweeper.model;
 
 public class Square {
+
+    private int row;
+    private int col;
     private boolean mine;
     private boolean flag;
-    private boolean isOpen;
+    private boolean revealed;
     private int numberOfNearbyMines;
 
     public boolean hasMine() {
@@ -18,21 +21,23 @@ public class Square {
         this.flag = !this.flag;
     }
 
-    public boolean hasFlag(){
+    public boolean isFlagged(){
         return !flag;
     }
 
-    public boolean isOpen() {
-        return isOpen;
+    public boolean isRevealed() {
+        return this.revealed;
     }
 
-    public void setOpen(boolean open) {
-        isOpen = open;
+    public void setRevealed() {
+        this.revealed = true;
     }
 
     public int getNumberOfNearbyMines() {
         return numberOfNearbyMines;
     }
+
+
 
     public void setNumberOfNearbyMines(int numberOfNearbyMines) {
         this.numberOfNearbyMines = numberOfNearbyMines;
