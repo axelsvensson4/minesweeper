@@ -1,6 +1,9 @@
 package se.minesweeper.model;
+import se.minesweeper.enums.Position;
 
+import java.util.ArrayList;
 import java.util.List;
+import java.util.Random;
 
 public class Board {
 
@@ -31,5 +34,5 @@ public class Board {
     public int getCols() {
         return cols;
     }
-    
+
 }
