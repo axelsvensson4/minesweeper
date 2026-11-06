@@ -1,7 +1,4 @@
 package se.minesweeper.model;
-
-import javafx.geometry.Pos;
-
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
@@ -18,9 +15,9 @@ public class Board {
         this.squaresList = new Square[rows][cols];
         this.numberOfMines = numberOfMines;
 
-        for (int i = 0; i < this.rows; i++) {
-            for (int j = 0; j < this.cols; j++) {
-                squaresList[i][j] = new Square();
+        for (int row = 0; row < this.rows; row++) {
+            for (int col = 0; col < this.cols; col++) {
+                squaresList[row][col] = new Square();
             }
         }
     }
@@ -37,6 +34,9 @@ public class Board {
         return cols;
     }
 
+    public int getNumberOfMines() {
+        return numberOfMines;
+    }
 
     /* Funktioner från uppgfiten */
 
@@ -53,7 +53,7 @@ public class Board {
             int tempCol = random.nextInt(0, this.cols);
 
 
-            if (!squaresList[tempRow][tempCol].hasMine() || (tempCol == col && tempRow == row)) {
+            if (!squaresList[tempRow][tempCol].hasMine() && !(tempCol == col && tempRow == row)) {
                 squaresList[tempRow][tempCol].addMine();
                 i++;
             }

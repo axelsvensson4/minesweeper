@@ -17,6 +17,35 @@ public class Game {
 
     public void checkGameStatus(){
 
+        if (getNumberOfSafeSquares() == 0) {
+            this.gameStatus = GameStatus.WIN;
+        }
+
+        System.out.println("Säkra rutor kvar: " + getNumberOfSafeSquares());
+    }
+
+    public int getNumberOfSafeSquares(){
+        int numberOfSafeSquares = 0;
+        for (int row = 0; row < board.getRows(); row++) {
+            for (int col = 0; col < board.getCols(); col++) {
+                if(!board.getSquaresList()[row][col].isRevealed() && !board.getSquaresList()[row][col].hasMine()) {
+                    numberOfSafeSquares++;
+                }
+            }
+        }
+        return numberOfSafeSquares;
+    }
+
+    public int getNumberOfFlags(){
+        int numberOfFlags = 0;
+        for (int row = 0; row < board.getRows(); row++) {
+            for (int col = 0; col < board.getCols(); col++) {
+                if(board.getSquaresList()[row][col].isFlagged()) {
+                    numberOfFlags++;
+                }
+            }
+        }
+        return numberOfFlags;
     }
 
     public Board getBoard() {
