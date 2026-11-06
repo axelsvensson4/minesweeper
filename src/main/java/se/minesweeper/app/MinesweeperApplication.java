@@ -19,7 +19,7 @@ public class MinesweeperApplication extends Application {
 
         VBox root = gameView.createView();
 
-        Scene scene = new Scene(root, 300, 300);
+        Scene scene = new Scene(root, 400, 400);
 
         stage.setTitle("Minesweeper");
         stage.setScene(scene);
