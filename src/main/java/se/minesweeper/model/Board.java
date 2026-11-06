@@ -1,5 +1,7 @@
 package se.minesweeper.model;
 
+import javafx.geometry.Pos;
+
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
@@ -38,7 +40,7 @@ public class Board {
 
     /* Funktioner från uppgfiten */
 
-    public void placeMines() {
+    public void placeMines(int row, int col) {
 
         if (this.numberOfMines > (this.rows*this.cols)) {
             throw new IllegalArgumentException("Du kan inte placera mer minor än fältet.");
@@ -50,7 +52,8 @@ public class Board {
             int tempRow = random.nextInt(0, this.rows);
             int tempCol = random.nextInt(0, this.cols);
 
-            if (!squaresList[tempRow][tempCol].hasMine()) {
+
+            if (!squaresList[tempRow][tempCol].hasMine() || (tempCol == col && tempRow == row)) {
                 squaresList[tempRow][tempCol].addMine();
                 i++;
             }
@@ -87,7 +90,7 @@ public class Board {
 
         for (int i = -1; i <= 1; i++) {
             for (int j = -1; j <= 1; j++) {
-                if ((row+i >= 0 && row+i < rows-1) && (col+j >= 0 && col+j < cols-1)) {
+                if ((row+i >= 0 && row+i < rows) && (col+j >= 0 && col+j < cols)) {
                     if (i != 0 || j != 0) {
                         listOfAdjacentPositions.add(new Position(row+i, col+j));
                     }
@@ -97,7 +100,7 @@ public class Board {
         return listOfAdjacentPositions;
     }
 
-    public int calculateNearbyMines(int row, int col) {
+    public void calculateNearbyMines(int row, int col) {
 
         int numberOfMines = 0;
         for (Square square : getAdjacentSquares(row, col)) {
@@ -105,7 +108,10 @@ public class Board {
                 numberOfMines++;
             }
         }
-        return numberOfMines;
+        System.out.println("Row: " + row +
+                " Col: " + col +
+                " Mines: " + numberOfMines);
+        squaresList[row][col].setNumberOfNearbyMines(numberOfMines);
     }
 
     public void reveal(int row, int col) {

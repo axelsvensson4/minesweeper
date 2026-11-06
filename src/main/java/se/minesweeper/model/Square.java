@@ -20,7 +20,7 @@ public class Square {
     }
 
     public boolean isFlagged(){
-        return !flag;
+        return flag;
     }
 
     public boolean isRevealed() {
@@ -36,8 +36,8 @@ public class Square {
     }
 
 
-
     public void setNumberOfNearbyMines(int numberOfNearbyMines) {
         this.numberOfNearbyMines = numberOfNearbyMines;
+
     }
 }
