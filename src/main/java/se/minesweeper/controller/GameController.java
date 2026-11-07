@@ -72,7 +72,7 @@ public class GameController {
     }
 
     public void startNewGame(int rows, int cols, int numberOfMines) {
-        game.startGame(rows,cols,numberOfMines);
+        game.startGame(rows, cols, numberOfMines);
         onGameChanged.run();
     }
 

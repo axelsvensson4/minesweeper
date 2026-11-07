@@ -15,15 +15,19 @@ public class Board {
         this.squaresList = new Square[rows][cols];
         this.numberOfMines = numberOfMines;
 
+        createSqauresList();
+    }
+
+    public Square [][] getSquaresList(){
+        return squaresList;
+    }
+
+    private void createSqauresList(){
         for (int row = 0; row < this.rows; row++) {
             for (int col = 0; col < this.cols; col++) {
                 squaresList[row][col] = new Square();
             }
         }
-    }
-
-    public Square [][] getSquaresList(){
-        return squaresList;
     }
 
     public int getRows() {
