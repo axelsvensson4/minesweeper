@@ -1,5 +1,4 @@
 package se.minesweeper.view;
-import javafx.collections.ObservableList;
 import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
@@ -13,13 +12,12 @@ import se.minesweeper.model.Board;
 import se.minesweeper.model.Game;
 import se.minesweeper.model.Square;
 
-import java.util.List;
-
 public class GameView {
 
     private Game game;
     private GameController gameController;
     private Button [][] buttonList;
+    private GridPane gridPane;
 
     Label score;
     Label status;
@@ -28,7 +26,7 @@ public class GameView {
     public GameView(Game game, GameController gameController) {
         this.game = game;
         this.gameController = gameController;
-        this.buttonList = new Button[game.getBoard().getRows()][game.getBoard().getCols()];
+        this.buttonList = new Button[game.getBoard().getRowsAndCols()][game.getBoard().getRowsAndCols()];
     }
 
     public VBox createView() throws Exception {
@@ -47,9 +45,7 @@ public class GameView {
         boardSize.getItems().addAll(6, 9, 12);
         boardSize.setValue(9);
 
-
         return new HBox(20, boardSize);
-
     }
 
     private HBox createMenu() {
@@ -58,16 +54,17 @@ public class GameView {
         status = new Label(game.getGameStatus().toString());
 
 
-        newGameButton.setOnAction(e -> gameController.startNewGame(boardSize.getValue(), boardSize.getValue(), 10));
+        newGameButton.setOnAction(e -> gameController.startNewGame(boardSize.getValue()));
 
         return new HBox(20, score, newGameButton, status);
     }
 
     private GridPane createGrid() {
-        GridPane gridPane = new GridPane();
+        gridPane = new GridPane();
+        Board board = game.getBoard();
 
-        for (int row = 0; row < game.getBoard().getRows(); row++) {
-            for (int col = 0; col < game.getBoard().getCols(); col++) {
+        for (int row = 0; row < board.getRowsAndCols(); row++) {
+            for (int col = 0; col < board.getRowsAndCols(); col++) {
                 Button button = new Button(" ");
                 int clickedCol = col;
                 int clickedRow = row;
@@ -87,9 +84,43 @@ public class GameView {
         return gridPane;
     }
 
-    public void updateBoard() {
-
+    private void rebuildGrid() {
         Board board = game.getBoard();
+        int colAndRows = game.getBoard().getRowsAndCols();
+        buttonList = new Button[colAndRows][colAndRows];
+        gridPane.getChildren().clear();
+
+        for (int row = 0; row < board.getRowsAndCols(); row++) {
+            for (int col = 0; col < board.getRowsAndCols(); col++) {
+                Button button = new Button(" ");
+                int clickedCol = col;
+                int clickedRow = row;
+                button.setMinSize(40,40);
+                button.setStyle(
+                        "-fx-background-color: #9ca3af;" +
+                                "-fx-border-color: #6b7280;" +
+                                "-fx-border-width: 2px;" +
+                                "-fx-background-radius: 0;"
+                );
+                button.setOnMouseClicked(e -> gameController.handleClick(clickedRow, clickedCol, e.getButton() == MouseButton.PRIMARY)
+                );
+                gridPane.add(button, col , row);
+                buttonList[row][col] = button;
+            }
+        }
+    }
+
+    /*private Button [][] createList() {
+
+    }*/
+
+    public void updateBoard() {
+        Board board = game.getBoard();
+
+        if (board.getRowsAndCols() != buttonList.length ) {
+            rebuildGrid();
+        }
+
 
         if (game.getGameStatus() == GameStatus.NEW_GAME) {
             updateBoardNewGame(board);
@@ -111,16 +142,16 @@ public class GameView {
     }
 
     private void updateBoardActiveGame(Board board) {
-        for (int row = 0; row < game.getBoard().getRows(); row++) {
-            for (int col = 0; col < game.getBoard().getCols(); col++) {
+        for (int row = 0; row < game.getBoard().getRowsAndCols(); row++) {
+            for (int col = 0; col < game.getBoard().getRowsAndCols(); col++) {
                 Square square = board.getSquaresList()[row][col];
                 Button button = buttonList[row][col];
                 if (square.isFlagged()) {
                     button.setText("🚩");
                     /* Remove this mine */
-                } else if (square.hasMine()) {
+                } /*else if (square.hasMine()) {
                     button.setText("💣");
-                } else if (square.isRevealed()) {
+                }*/ else if (square.isRevealed()) {
                     int nearbyMinesNumber = square.getNumberOfNearbyMines();
                     String numbersLabel = nearbyMinesNumber == 0 ? "" : String.valueOf(nearbyMinesNumber);
                     button.setText(numbersLabel);
@@ -138,8 +169,8 @@ public class GameView {
     }
 
     private void updateBoardLostGame(Board board) {
-        for (int row = 0; row < game.getBoard().getRows(); row++) {
-            for (int col = 0; col < game.getBoard().getCols(); col++) {
+        for (int row = 0; row < game.getBoard().getRowsAndCols(); row++) {
+            for (int col = 0; col < game.getBoard().getRowsAndCols(); col++) {
                 Square square = board.getSquaresList()[row][col];
                 Button button = buttonList[row][col];
                 if (square.isFlagged() && square.hasMine()) {
@@ -163,8 +194,8 @@ public class GameView {
     }
 
     private void updateBoardNewGame(Board board) {
-        for (int row = 0; row < game.getBoard().getRows(); row++) {
-            for (int col = 0; col < game.getBoard().getCols(); col++) {
+        for (int row = 0; row < game.getBoard().getRowsAndCols(); row++) {
+            for (int col = 0; col < game.getBoard().getRowsAndCols(); col++) {
                 Square square = game.getBoard().getSquaresList()[row][col];
                 Button button = buttonList[row][col];
                 if (square.isFlagged()) {

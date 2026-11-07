@@ -29,8 +29,8 @@ public class GameController {
             if (game.getGameStatus() == GameStatus.NEW_GAME) {
                 board.placeMines(row, col);
 
-                for (int i = 0; i < board.getRows(); i++) {
-                    for (int j = 0; j < board.getCols(); j++) {
+                for (int i = 0; i < board.getRowsAndCols(); i++) {
+                    for (int j = 0; j < board.getRowsAndCols(); j++) {
                         board.calculateNearbyMines(i,j);
                     }
                 }
@@ -71,8 +71,10 @@ public class GameController {
         }
     }
 
-    public void startNewGame(int rows, int cols, int numberOfMines) {
-        game.startGame(rows,cols,numberOfMines);
+    public void startNewGame(int rowsAndCols) {
+        int numberofMines = (rowsAndCols*rowsAndCols)/8;
+        game.getBoard().setRowsAndCols(rowsAndCols);
+        game.startGame(rowsAndCols, numberofMines);
         onGameChanged.run();
     }
 

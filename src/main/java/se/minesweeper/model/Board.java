@@ -5,34 +5,37 @@ import java.util.Random;
 
 public class Board {
     private Square [][] squaresList;
-    private int rows;
-    private int cols;
+    private int rowsAndCols;
     private int numberOfMines;
 
-    protected Board(int rows, int cols, int numberOfMines) {
-        this.rows = rows;
-        this.cols = cols;
-        this.squaresList = new Square[rows][cols];
+    protected Board(int rowsAndCols, int numberOfMines) {
+        this.rowsAndCols = rowsAndCols;
+        this.squaresList = new Square[rowsAndCols][rowsAndCols];
         this.numberOfMines = numberOfMines;
 
-        for (int row = 0; row < this.rows; row++) {
-            for (int col = 0; col < this.cols; col++) {
-                squaresList[row][col] = new Square();
-            }
-        }
+        createSquareList();
     }
 
     public Square [][] getSquaresList(){
         return squaresList;
     }
 
-    public int getRows() {
-        return rows;
+    public void createSquareList() {
+        for (int row = 0; row < this.rowsAndCols; row++) {
+            for (int col = 0; col < this.rowsAndCols; col++) {
+                squaresList[row][col] = new Square();
+            }
+        }
     }
 
-    public int getCols() {
-        return cols;
+    public int getRowsAndCols() {
+        return rowsAndCols;
     }
+
+    public void setRowsAndCols(int rowsAndCols){
+        this.rowsAndCols = rowsAndCols;
+    }
+
 
     public int getNumberOfMines() {
         return numberOfMines;
@@ -42,15 +45,15 @@ public class Board {
 
     public void placeMines(int row, int col) {
 
-        if (this.numberOfMines > (this.rows*this.cols)) {
+        if (this.numberOfMines > (this.rowsAndCols*this.rowsAndCols)) {
             throw new IllegalArgumentException("Du kan inte placera mer minor än fältet.");
         }
 
         Random random = new Random();
 
         for (int i = 0; i < this.numberOfMines;) {
-            int tempRow = random.nextInt(0, this.rows);
-            int tempCol = random.nextInt(0, this.cols);
+            int tempRow = random.nextInt(0, this.rowsAndCols);
+            int tempCol = random.nextInt(0, this.rowsAndCols);
 
 
             if (!squaresList[tempRow][tempCol].hasMine() && !(tempCol == col && tempRow == row)) {
@@ -62,7 +65,7 @@ public class Board {
 
     private List<Square> getAdjacentSquares(int row, int col) {
 
-        if (row < 0 || row > rows || col < 0 || col > cols ) {
+        if (row < 0 || row > rowsAndCols || col < 0 || col > rowsAndCols ) {
             throw new ArrayIndexOutOfBoundsException();
         }
 
@@ -70,7 +73,7 @@ public class Board {
 
         for (int i = -1; i <= 1; i++) {
             for (int j = -1; j <= 1; j++) {
-                if ((row+i >= 0 && row+i < rows) && (col+j >= 0 && col+j < cols)) {
+                if ((row+i >= 0 && row+i < rowsAndCols) && (col+j >= 0 && col+j < rowsAndCols)) {
                     if (i != 0 || j != 0) {
                         listOfAdjacentSquares.add(squaresList[row+i][col+j]);
                     }
@@ -82,7 +85,7 @@ public class Board {
 
     private List<Position> getAdjacentPositions(int row, int col) {
 
-        if (row < 0 || row > rows || col < 0 || col > cols ) {
+        if (row < 0 || row > rowsAndCols || col < 0 || col > rowsAndCols ) {
             throw new ArrayIndexOutOfBoundsException();
         }
 
@@ -90,7 +93,7 @@ public class Board {
 
         for (int i = -1; i <= 1; i++) {
             for (int j = -1; j <= 1; j++) {
-                if ((row+i >= 0 && row+i < rows) && (col+j >= 0 && col+j < cols)) {
+                if ((row+i >= 0 && row+i < rowsAndCols) && (col+j >= 0 && col+j < rowsAndCols)) {
                     if (i != 0 || j != 0) {
                         listOfAdjacentPositions.add(new Position(row+i, col+j));
                     }

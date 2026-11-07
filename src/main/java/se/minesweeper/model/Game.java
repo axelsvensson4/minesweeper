@@ -6,12 +6,16 @@ public class Game {
     private Board board;
     private GameStatus gameStatus;
 
-    public Game() {
-        startGame(9,9,10);
+    public Game(int rowAndCols, int numberOfMines) {
+        startGame(rowAndCols, numberOfMines);
     }
 
-    public void startGame(int rows, int cols, int numberOfMines) {
-        this.board = new Board(rows,cols, numberOfMines);
+    public Board getBoard() {
+        return board;
+    }
+
+    public void startGame(int rowsAndCols, int numberOfMines) {
+        this.board = new Board(rowsAndCols, numberOfMines);
         this.gameStatus = GameStatus.NEW_GAME;
     }
 
@@ -26,8 +30,8 @@ public class Game {
 
     public int getNumberOfSafeSquares(){
         int numberOfSafeSquares = 0;
-        for (int row = 0; row < board.getRows(); row++) {
-            for (int col = 0; col < board.getCols(); col++) {
+        for (int row = 0; row < board.getRowsAndCols(); row++) {
+            for (int col = 0; col < board.getRowsAndCols(); col++) {
                 if(!board.getSquaresList()[row][col].isRevealed() && !board.getSquaresList()[row][col].hasMine()) {
                     numberOfSafeSquares++;
                 }
@@ -38,8 +42,8 @@ public class Game {
 
     public int getNumberOfFlags(){
         int numberOfFlags = 0;
-        for (int row = 0; row < board.getRows(); row++) {
-            for (int col = 0; col < board.getCols(); col++) {
+        for (int row = 0; row < board.getRowsAndCols(); row++) {
+            for (int col = 0; col < board.getRowsAndCols(); col++) {
                 if(board.getSquaresList()[row][col].isFlagged()) {
                     numberOfFlags++;
                 }
@@ -48,9 +52,6 @@ public class Game {
         return numberOfFlags;
     }
 
-    public Board getBoard() {
-        return board;
-    }
 
     public GameStatus getGameStatus() {
         return gameStatus;

@@ -12,7 +12,7 @@ public class MinesweeperApplication extends Application {
     @Override
     public void start(Stage stage) throws Exception {
 
-        Game game = new Game();
+        Game game = new Game(9, 10);
         GameController gameController = new GameController(game);
         GameView gameView = new GameView(game, gameController);
         gameController.setOnGameChanged(gameView::updateBoard);
