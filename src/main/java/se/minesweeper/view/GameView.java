@@ -1,4 +1,5 @@
 package se.minesweeper.view;
+
 import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
@@ -14,8 +15,8 @@ import se.minesweeper.model.Square;
 
 public class GameView {
 
-    private Game game;
-    private GameController gameController;
+    private final Game game;
+    private final GameController gameController;
     private Button [][] buttonList;
     private GridPane gridPane;
 
@@ -110,10 +111,6 @@ public class GameView {
         }
     }
 
-    /*private Button [][] createList() {
-
-    }*/
-
     public void updateBoard() {
         Board board = game.getBoard();
 
@@ -144,7 +141,7 @@ public class GameView {
     private void updateBoardActiveGame(Board board) {
         for (int row = 0; row < game.getBoard().getRowsAndCols(); row++) {
             for (int col = 0; col < game.getBoard().getRowsAndCols(); col++) {
-                Square square = board.getSquaresList()[row][col];
+                Square square = board.getSquare(row, col);
                 Button button = buttonList[row][col];
                 if (square.isFlagged()) {
                     button.setText("🚩");
@@ -171,7 +168,7 @@ public class GameView {
     private void updateBoardLostGame(Board board) {
         for (int row = 0; row < game.getBoard().getRowsAndCols(); row++) {
             for (int col = 0; col < game.getBoard().getRowsAndCols(); col++) {
-                Square square = board.getSquaresList()[row][col];
+                Square square = board.getSquare(row, col);
                 Button button = buttonList[row][col];
                 if (square.isFlagged() && square.hasMine()) {
                     button.setText("X");
@@ -196,7 +193,7 @@ public class GameView {
     private void updateBoardNewGame(Board board) {
         for (int row = 0; row < game.getBoard().getRowsAndCols(); row++) {
             for (int col = 0; col < game.getBoard().getRowsAndCols(); col++) {
-                Square square = game.getBoard().getSquaresList()[row][col];
+                Square square = game.getBoard().getSquare(row, col);
                 Button button = buttonList[row][col];
                 if (square.isFlagged()) {
                     button.setText("🚩");
@@ -218,6 +215,10 @@ public class GameView {
         int mineScore = game.getBoard().getNumberOfMines()-game.getNumberOfFlags();
         score.setText("Minor kvar: " + mineScore);
         status.setText(game.getGameStatus().toString());
+    }
+
+    private Button createSquareButton(int row, int col) {
+        
     }
 
 

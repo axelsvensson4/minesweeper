@@ -6,50 +6,75 @@ public class Game {
     private Board board;
     private GameStatus gameStatus;
 
-    public Game(int rowAndCols, int numberOfMines) {
-        startGame(rowAndCols, numberOfMines);
+    public Game(int rowAndCols) {
+        startGame(rowAndCols);
     }
 
     public Board getBoard() {
         return board;
     }
 
-    public void startGame(int rowsAndCols, int numberOfMines) {
+    public void startGame(int rowsAndCols) {
+        int numberOfMines = switch (rowsAndCols) {
+            case 6 -> 5;
+            case 9 -> 10;
+            case 12 -> 16;
+            default -> 8;
+        };
+
         this.board = new Board(rowsAndCols, numberOfMines);
         this.gameStatus = GameStatus.NEW_GAME;
     }
 
+    public void revealSquare(int row, int col) {
+        Square square = board.getSquare(row, col);
+
+        if (isGameOver() || square.isFlagged()) {
+            return;
+        }
+
+        if (gameStatus.equals(GameStatus.NEW_GAME)) {
+            board.initializeBoard(row, col);
+            setGameStatus(GameStatus.ACTIVE);
+        }
+
+        boolean squareRevealed = board.reveal(row, col);
+
+        if (squareRevealed && square.hasMine()) {
+            setGameStatus(GameStatus.LOST);
+        }
+        checkGameStatus();
+    }
+
+
+    public void toggleFlag(int row, int col) {
+        if (isGameOver()) {
+            return;
+        }
+
+        board.toggleFlag(row, col);
+    }
+
+    public boolean isGameOver() {
+        return gameStatus.equals(GameStatus.LOST) || gameStatus.equals(GameStatus.WIN);
+
+    }
+
     public void checkGameStatus(){
 
-        if (getNumberOfSafeSquares() == 0) {
+        if (getRemainingSafeSquares() == 0 && !isGameOver()) {
             this.gameStatus = GameStatus.WIN;
         }
 
-        System.out.println("Säkra rutor kvar: " + getNumberOfSafeSquares());
+        System.out.println("Säkra rutor kvar: " + getRemainingSafeSquares());
     }
 
-    public int getNumberOfSafeSquares(){
-        int numberOfSafeSquares = 0;
-        for (int row = 0; row < board.getRowsAndCols(); row++) {
-            for (int col = 0; col < board.getRowsAndCols(); col++) {
-                if(!board.getSquaresList()[row][col].isRevealed() && !board.getSquaresList()[row][col].hasMine()) {
-                    numberOfSafeSquares++;
-                }
-            }
-        }
-        return numberOfSafeSquares;
+    public int getRemainingSafeSquares() {
+        return board.getRemainingSafeSquares();
     }
 
     public int getNumberOfFlags(){
-        int numberOfFlags = 0;
-        for (int row = 0; row < board.getRowsAndCols(); row++) {
-            for (int col = 0; col < board.getRowsAndCols(); col++) {
-                if(board.getSquaresList()[row][col].isFlagged()) {
-                    numberOfFlags++;
-                }
-            }
-        }
-        return numberOfFlags;
+        return board.getNumberOfFlags();
     }
 
 
