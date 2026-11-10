@@ -1,0 +1,37 @@
+.square-hidden {
+    -fx-background-color: #9ca3af;
+    -fx-border-color: #6b7280;
+    -fx-border-width: 2px;
+    -fx-background-radius: 0;
+}
+
+.square-revealed {
+    -fx-background-color: #e5e7eb;
+    -fx-border-color: #9ca3af;
+    -fx-border-width: 1px;
+    -fx-background-radius: 0;
+}
+
+.square-green {
+    -fx-background-color: #86efac;
+    -fx-border-color: #9ca3af;
+    -fx-border-width: 1px;
+    -fx-background-radius: 0;
+}
+
+.square-red {
+    -fx-background-color: #fca5a5;
+    -fx-border-color: #9ca3af;
+    -fx-border-width: 1px;
+    -fx-background-radius: 0;
+}
+
+.square-flag {
+    -fx-text-fill: #dc2626;
+    -fx-font-weight: bold;
+    -fx-font-size: 16px;
+    -fx-background-color: #9ca3af;
+    -fx-border-color: #6b7280;
+    -fx-border-width: 2px;
+    -fx-background-radius: 0;
+}
