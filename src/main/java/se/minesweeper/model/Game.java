@@ -5,6 +5,8 @@ import se.minesweeper.enums.GameStatus;
 public class Game {
     private Board board;
     private GameStatus gameStatus;
+    private long startTime;
+    private long endTime;
 
     public Game(int rowAndCols) {
         startGame(rowAndCols);
@@ -15,6 +17,9 @@ public class Game {
     }
 
     public void startGame(int rowsAndCols) {
+        this.startTime = 0;
+        this.endTime = 0;
+
         int numberOfMines = switch (rowsAndCols) {
             case 6 -> 5;
             case 9 -> 10;
@@ -36,6 +41,7 @@ public class Game {
         if (gameStatus.equals(GameStatus.NEW_GAME)) {
             board.initializeBoard(row, col);
             setGameStatus(GameStatus.ACTIVE);
+            startTime = System.nanoTime();
         }
 
         boolean squareRevealed = board.reveal(row, col);
@@ -60,13 +66,22 @@ public class Game {
 
     }
 
-    public void checkGameStatus(){
+    private void checkGameStatus(){
 
         if (getRemainingSafeSquares() == 0 && !isGameOver()) {
-            this.gameStatus = GameStatus.WIN;
+            setGameStatus(GameStatus.WIN);
         }
 
-        System.out.println("Säkra rutor kvar: " + getRemainingSafeSquares());
+    }
+
+    private void setGameStatus(GameStatus newStatus) {
+
+        if (this.gameStatus == GameStatus.ACTIVE && (newStatus == GameStatus.LOST || newStatus == GameStatus.WIN)) {
+            this.endTime = System.nanoTime();
+        }
+
+
+        this.gameStatus = newStatus;
     }
 
     public int getRemainingSafeSquares() {
@@ -82,7 +97,17 @@ public class Game {
         return gameStatus;
     }
 
-    public void setGameStatus(GameStatus gameStatus) {
-        this.gameStatus = gameStatus;
+
+    public long getGameTime() {
+
+        if (gameStatus == GameStatus.NEW_GAME) {
+            return 0;
+        } else if (isGameOver()) {
+            return (endTime-startTime) / 1_000_000_000;
+        }
+
+        return (System.nanoTime() - this.startTime) / 1_000_000_000;
+
+        }
     }
-}
+
