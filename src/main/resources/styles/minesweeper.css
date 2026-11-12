@@ -35,7 +35,73 @@
     -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.12), 18, 0.2, 0, 4);
 }
 
+.grid-layout {
+    -fx-padding-top: 30px;
+}
 
+.game-button {
+    -fx-background-color: #5f8f68;
+    -fx-text-fill: white;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 10px;
+    -fx-border-radius: 10px;
+    -fx-padding: 5px 10px;
+    -fx-cursor: hand;
+}
+
+.board-size {
+    -fx-background-color: #f3f4f6;
+    -fx-background-radius: 10px;
+    -fx-border-color: #d1d5db;
+    -fx-border-radius: 10px;
+    -fx-border-width: 1px;
+    -fx-font-size: 14px;
+    -fx-cursor: hand;
+}
+
+.board-size:hover {
+    -fx-background-color: #e5e7eb;
+}
+
+.board-size .list-cell {
+    -fx-text-fill: #1f2937;
+}
+
+.board-size .arrow-button {
+    -fx-background-color: transparent;
+}
+
+.board-size .arrow {
+    -fx-background-color: #6b7280;
+}
+
+.game-status {
+    -fx-background-radius: 20px;
+    -fx-padding: 6px 14px;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+}
+
+.status-new {
+    -fx-background-color: #fef3c7;
+    -fx-text-fill: #92400e;
+}
+
+.status-active {
+    -fx-background-color: #dbeafe;
+    -fx-text-fill: #1d4ed8;
+}
+
+.status-lost {
+    -fx-background-color: #fee2e2;
+    -fx-text-fill: #991b1b;
+}
+
+.status-win {
+    -fx-background-color: #dcfce7;
+    -fx-text-fill: #166534;
+}
 
 .square-hidden {
     -fx-background-color: #9ca3af;

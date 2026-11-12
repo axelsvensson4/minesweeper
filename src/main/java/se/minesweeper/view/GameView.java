@@ -1,5 +1,7 @@
 package se.minesweeper.view;
 
+import javafx.animation.KeyFrame;
+import javafx.animation.Timeline;
 import javafx.geometry.Orientation;
 import javafx.geometry.Pos;
 import javafx.scene.control.Button;
@@ -10,6 +12,8 @@ import javafx.scene.input.MouseButton;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
+import javafx.util.Duration;
+import javafx.util.StringConverter;
 import se.minesweeper.controller.GameController;
 import se.minesweeper.enums.GameStatus;
 import se.minesweeper.model.Board;
@@ -25,6 +29,8 @@ public class GameView {
     private Label score;
     private Label status;
     private ComboBox<Integer> boardSize;
+    private Timeline timeline;
+    private Label time;
 
     public GameView(Game game, GameController gameController) {
         this.game = game;
@@ -33,23 +39,30 @@ public class GameView {
 
     public VBox createView() throws Exception {
 
-        HBox title = title();
+        VBox title = title();
         title.setAlignment(Pos.TOP_CENTER);
 
-        HBox menu = new HBox(100, minesLeft(), headMenu(), time());
+        HBox menu = new HBox(30, minesLeft(), separator(), headMenu(), separator(), time());
         menu.setAlignment(Pos.TOP_CENTER);
         menu.getStyleClass().setAll("HBox", "menu");
 
         GridPane gridPane = createGrid();
-        gridPane.setAlignment(Pos.TOP_CENTER);
+        gridPane.setAlignment(Pos.BOTTOM_CENTER);
+        gridPane.getStyleClass().add("grid-layout");
 
         return new VBox(10, title, menu, gridPane);
     }
 
-    private HBox title() {
+    private VBox title() {
         Label title = new Label("Minesweeper");
         title.getStyleClass().add("title");
-        return new HBox(title);
+
+        status = new Label("New Game");
+        status.setAlignment(Pos.CENTER);
+        status.getStyleClass().add("game-status");
+        status.getStyleClass().add("status-new");
+
+        return new VBox(title, status);
     }
 
     private Separator separator() {
@@ -60,7 +73,6 @@ public class GameView {
     private GridPane createGrid() {
         gridPane = new GridPane();
         placeButtons();
-
         return gridPane;
     }
 
@@ -70,7 +82,7 @@ public class GameView {
     }
 
     private VBox minesLeft() {
-        Label minesLeft = new Label("Mines left");
+        Label minesLeft = new Label("Mines");
         minesLeft.setAlignment(Pos.CENTER);
         minesLeft.getStyleClass().add("label-mines-title");
         score = new Label(String.valueOf(game.getBoard().getNumberOfMines()-game.getNumberOfFlags()));
@@ -82,36 +94,38 @@ public class GameView {
     }
 
     private VBox time() {
-        Label minesLeft = new Label("Time");
-        minesLeft.setAlignment(Pos.CENTER);
-        minesLeft.getStyleClass().add("label-time-title");
-        Label numberOfMines = new Label("00:00");
-        numberOfMines.setAlignment(Pos.CENTER);
-        numberOfMines.getStyleClass().add("label-time");
+        Label timeLabel = new Label("Time");
+        timeLabel.setAlignment(Pos.CENTER);
+        timeLabel.getStyleClass().add("label-time-title");
+        time = new Label("00:00");
+        time.setAlignment(Pos.CENTER);
+        time.getStyleClass().add("label-time");
 
-        return new VBox(0, minesLeft, numberOfMines);
+        this.timeline = new Timeline(new KeyFrame(Duration.seconds(1), e -> updateTime()));
+        timeline.setCycleCount(Timeline.INDEFINITE);
+        timeline.play();
+
+        return new VBox(0, timeLabel, time);
     }
 
     private VBox headMenu() {
 
-        status = new Label("New Game");
-        status.setAlignment(Pos.CENTER);
-
         Button newGameButton = new Button("New Game");
         newGameButton.setOnAction(e -> gameController.startNewGame(boardSize.getValue()) );
+        newGameButton.getStyleClass().add("game-button");
 
-        HBox settings = new HBox(settingsMenu(), newGameButton);
+        HBox settings = new HBox(5, settingsMenu(), newGameButton);
 
-
-        return new VBox(status, settings);
+        return new VBox(settings);
     }
 
     private HBox settingsMenu() {
         boardSize = new ComboBox<>();
         boardSize.getItems().addAll(6, 9, 12);
         boardSize.setValue(9);
+        boardSize.getStyleClass().add("board-size");
 
-        return new HBox(20, boardSize);
+        return new HBox (boardSize);
     }
 
     private void placeButtons() {
@@ -147,7 +161,23 @@ public class GameView {
     private void updateStats() {
         int mineScore = game.getBoard().getNumberOfMines()-game.getNumberOfFlags();
         score.setText(String.valueOf(mineScore));
-        status.setText(game.getGameStatus().toString());
+        status.setText(game.getGameStatus().getDisplayName());
+        updateTime();
+
+        status.getStyleClass().remove("status-new");
+        status.getStyleClass().remove("status-lost");
+        status.getStyleClass().remove("status-win");
+        status.getStyleClass().remove("status-active");
+
+        if (game.getGameStatus() == GameStatus.NEW_GAME) {
+            status.getStyleClass().add("status-new");
+        } else if (game.getGameStatus() == GameStatus.ACTIVE) {
+            status.getStyleClass().add("status-active");
+        } else if (game.getGameStatus() == GameStatus.WIN) {
+            status.getStyleClass().add("status-win");
+        } else if (game.getGameStatus() == GameStatus.LOST) {
+            status.getStyleClass().add("status-lost");
+        }
     }
 
     private Button createSquareButton(int row, int col) {
@@ -199,6 +229,14 @@ public class GameView {
             button.setText(numbersLabel);
             button.getStyleClass().setAll("button", "square-revealed");
         }
+    }
+
+    private void updateTime() {
+        long gameTimeSeconds = game.getGameTime();
+        long minutes = gameTimeSeconds / 60;
+        long seconds = gameTimeSeconds % 60;
+
+        time.setText(String.format("%02d:%02d", minutes, seconds));
     }
 
 }
