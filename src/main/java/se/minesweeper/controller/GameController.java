@@ -1,9 +1,7 @@
 package se.minesweeper.controller;
 
-import se.minesweeper.enums.GameStatus;
 import se.minesweeper.model.Board;
 import se.minesweeper.model.Game;
-import se.minesweeper.model.Square;
 
 public class GameController {
     private Game game;
@@ -18,61 +16,17 @@ public class GameController {
         onGameChanged = callback;
     }
 
-    public void handleClick(int row, int col, Boolean leftClick) {
-        Board board = game.getBoard();
-
-        if (game.getGameStatus() == GameStatus.LOST || game.getGameStatus() == GameStatus.WIN) {
-            return;
-        }
-
+    public void handleClick(int row, int col, boolean leftClick) {
         if (leftClick) {
-            if (game.getGameStatus() == GameStatus.NEW_GAME) {
-                board.placeMines(row, col);
-
-                for (int i = 0; i < board.getRows(); i++) {
-                    for (int j = 0; j < board.getCols(); j++) {
-                        board.calculateNearbyMines(i,j);
-                    }
-                }
-                revealSquare(row, col);
-                game.setGameStatus(GameStatus.ACTIVE);
-
-            } else {
-                revealSquare(row, col);
-                System.out.println(game.getNumberOfSafeSquares());
-            }
-
+            game.revealSquare(row, col);
         } else {
-            toogleFlag(row, col);
+            game.toggleFlag(row, col);
         }
-
-        game.checkGameStatus();
         onGameChanged.run();
-
     }
 
-    public void revealSquare(int row, int col) {
-        Board board = game.getBoard();
-        Square square = board.getSquaresList()[row][col];
-
-        if (!square.isFlagged()) {
-            board.reveal(row, col);
-        }
-
-        if (!square.isFlagged() && square.hasMine()) {
-            game.setGameStatus(GameStatus.LOST);
-        }
-    }
-
-    public void toogleFlag(int row, int col) {
-        Board board = this.game.getBoard();
-        if (!board.getSquaresList()[row][col].isRevealed()) {
-            board.getSquaresList()[row][col].toogleFlag();
-        }
-    }
-
-    public void startNewGame(int rows, int cols, int numberOfMines) {
-        game.startGame(rows, cols, numberOfMines);
+    public void startNewGame(int rowsAndCols) {
+        game.startGame(rowsAndCols);
         onGameChanged.run();
     }
 

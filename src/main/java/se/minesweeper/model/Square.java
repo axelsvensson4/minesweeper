@@ -11,15 +11,18 @@ public class Square {
         return mine;
     }
 
-    public void addMine(){
+    public void placeMine(){
         this.mine = true;
     }
 
-    public void toogleFlag() {
+    public void toggleFlag() {
+        if (this.revealed) {
+            return;
+        }
         this.flag = !this.flag;
     }
 
-    public boolean isFlagged(){
+    public boolean isFlagged() {
         return flag;
     }
 
@@ -27,8 +30,12 @@ public class Square {
         return this.revealed;
     }
 
-    public void setRevealed() {
+    public boolean reveal() {
+        if (this.isFlagged() || this.isRevealed()) {
+            return false;
+        }
         this.revealed = true;
+        return true;
     }
 
     public int getNumberOfNearbyMines() {
@@ -37,7 +44,10 @@ public class Square {
 
 
     public void setNumberOfNearbyMines(int numberOfNearbyMines) {
-        this.numberOfNearbyMines = numberOfNearbyMines;
 
+        if (numberOfNearbyMines > 8 || numberOfNearbyMines < 0) {
+            throw new IllegalArgumentException("Värdet måste vara mellan 0-8");
+        }
+        this.numberOfNearbyMines = numberOfNearbyMines;
     }
 }
