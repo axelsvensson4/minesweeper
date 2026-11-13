@@ -13,7 +13,6 @@ import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import javafx.util.Duration;
-import javafx.util.StringConverter;
 import se.minesweeper.controller.GameController;
 import se.minesweeper.enums.GameStatus;
 import se.minesweeper.model.Board;
@@ -29,7 +28,6 @@ public class GameView {
     private Label score;
     private Label status;
     private ComboBox<Integer> boardSize;
-    private Timeline timeline;
     private Label time;
 
     public GameView(Game game, GameController gameController) {
@@ -37,7 +35,7 @@ public class GameView {
         this.gameController = gameController;
     }
 
-    public VBox createView() throws Exception {
+    public VBox createView() {
 
         VBox title = title();
         title.setAlignment(Pos.TOP_CENTER);
@@ -101,7 +99,7 @@ public class GameView {
         time.setAlignment(Pos.CENTER);
         time.getStyleClass().add("label-time");
 
-        this.timeline = new Timeline(new KeyFrame(Duration.seconds(1), e -> updateTime()));
+        Timeline timeline = new Timeline(new KeyFrame(Duration.seconds(1), e -> updateTime()));
         timeline.setCycleCount(Timeline.INDEFINITE);
         timeline.play();
 

@@ -13,13 +13,13 @@ public class Board {
     protected Board(int rowsAndCols, int numberOfMines) {
 
         if (rowsAndCols <= 1) {
-            throw new IllegalArgumentException("Spelplanen måste ha mer än 1 ruta");
+            throw new IllegalArgumentException("The board need a minimum of one square.");
         }
         this.rowsAndCols = rowsAndCols;
         this.squaresList = new Square[rowsAndCols][rowsAndCols];
 
         if (numberOfMines <= 0 || numberOfMines > (rowsAndCols*rowsAndCols)*0.8) {
-            throw new IllegalArgumentException("Minst 1 mina och inte mer än 80% av spelplanen kan inte ha minor");
+            throw new IllegalArgumentException("The board needs at minimum one mine and not more then 80% off the board can have mines.");
         }
         this.numberOfMines = numberOfMines;
         this.initialized = false;
@@ -52,8 +52,6 @@ public class Board {
         Square square = getSquare(row, col);
         square.toggleFlag();
     }
-
-    /* Funktioner från uppgfiten */
 
     private void placeMines(int row, int col) {
         Random random = new Random();

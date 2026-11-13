@@ -1,10 +1,9 @@
 package se.minesweeper.controller;
 
-import se.minesweeper.model.Board;
 import se.minesweeper.model.Game;
 
 public class GameController {
-    private Game game;
+    private final Game game;
     private Runnable onGameChanged;
 
     public GameController(Game game) {
