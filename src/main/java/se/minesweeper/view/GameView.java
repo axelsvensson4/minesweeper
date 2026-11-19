@@ -20,6 +20,8 @@ import se.minesweeper.model.Board;
 import se.minesweeper.model.Game;
 import se.minesweeper.model.Square;
 
+import java.util.Arrays;
+
 public class GameView {
 
     private final Game game;
@@ -40,14 +42,14 @@ public class GameView {
     public VBox createView() throws Exception {
 
         VBox title = title();
-        title.setAlignment(Pos.TOP_CENTER);
+        title.setAlignment(Pos.CENTER);
 
         HBox menu = new HBox(30, minesLeft(), separator(), headMenu(), separator(), time());
-        menu.setAlignment(Pos.TOP_CENTER);
+        menu.setAlignment(Pos.CENTER);
         menu.getStyleClass().setAll("HBox", "menu");
 
         GridPane gridPane = createGrid();
-        gridPane.setAlignment(Pos.BOTTOM_CENTER);
+        gridPane.setAlignment(Pos.CENTER);
         gridPane.getStyleClass().add("grid-layout");
 
         return new VBox(10, title, menu, gridPane);
@@ -115,14 +117,34 @@ public class GameView {
         newGameButton.getStyleClass().add("game-button");
 
         HBox settings = new HBox(5, settingsMenu(), newGameButton);
+        settings.setAlignment(Pos.CENTER);
 
         return new VBox(settings);
+    }
+
+    private void boardSizeConverter() {
+        boardSize.setConverter(new StringConverter<>() {
+            @Override
+            public String toString(Integer object) {
+                if (object == null) {
+                    return "";
+                }
+                return "%sx%s".formatted(object, object);
+            }
+
+            @Override
+            public Integer fromString(String string) {
+                String[] parts = string.split("x");
+                return Integer.parseInt(parts[0]);
+            }
+        });
     }
 
     private HBox settingsMenu() {
         boardSize = new ComboBox<>();
         boardSize.getItems().addAll(6, 9, 12);
         boardSize.setValue(9);
+        boardSizeConverter();
         boardSize.getStyleClass().add("board-size");
 
         return new HBox (boardSize);
