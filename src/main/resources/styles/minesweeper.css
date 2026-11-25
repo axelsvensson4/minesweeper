@@ -6,25 +6,23 @@
 .label-mines-title {
     -fx-font-size: 10px;
     -fx-font-weight: normal;
-    -fx-font-color: red;
+    -fx-text-fill: #1f2937;
 }
 
 .label-mines {
     -fx-font-size: 18px;
     -fx-font-weight: bold;
-    -fx-font-color: red;
 }
 
 .label-time-title {
     -fx-font-size: 10px;
     -fx-font-weight: normal;
-    -fx-font-color: red;
+    -fx-text-fill: #1f2937;
 }
 
 .label-time {
     -fx-font-size: 18px;
     -fx-font-weight: bold;
-    -fx-font-color: red;
 }
 
 .menu {
@@ -33,11 +31,6 @@
     -fx-border-radius: 18px;
     -fx-padding: 15px 25px;
     -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.12), 18, 0.2, 0, 4);
-}
-
-
-.grid-layout {
-    -fx-padding-top: 30px;
 }
 
 .game-button {
@@ -49,6 +42,10 @@
     -fx-border-radius: 10px;
     -fx-padding: 5px 10px;
     -fx-cursor: hand;
+}
+
+.grid-layout {
+    -fx-padding: 5 0;
 }
 
 .board-size {

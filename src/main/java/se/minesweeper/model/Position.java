@@ -1,5 +1,3 @@
 package se.minesweeper.model;
 
-public record Position(int row, int col) {
-
-}
+public record Position(int row, int col) {}

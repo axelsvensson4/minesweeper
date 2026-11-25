@@ -5,22 +5,22 @@ import java.util.List;
 import java.util.Random;
 
 public class Board {
-    private final Square [][] squaresList;
+    private final Square [][] squares;
     private final int rowsAndCols;
     private final int numberOfMines;
     private boolean initialized;
 
     protected Board(int rowsAndCols, int numberOfMines) {
 
-        if (rowsAndCols <= 1) {
-            throw new IllegalArgumentException("Spelplanen måste ha mer än 1 ruta");
+        if (rowsAndCols < 2) {
+            throw new IllegalArgumentException("The grid needs to contain at least a 2x2 grid");
         }
-        this.rowsAndCols = rowsAndCols;
-        this.squaresList = new Square[rowsAndCols][rowsAndCols];
+        if (numberOfMines <= 0 || numberOfMines > (rowsAndCols*rowsAndCols)-1) {
+            throw new IllegalArgumentException("The grid can not contain zero or a negative number of mines, or more mines that squares in the grid minus one.");
+        }
 
-        if (numberOfMines <= 0 || numberOfMines > (rowsAndCols*rowsAndCols)*0.8) {
-            throw new IllegalArgumentException("Minst 1 mina och inte mer än 80% av spelplanen kan inte ha minor");
-        }
+        this.rowsAndCols = rowsAndCols;
+        this.squares = new Square[rowsAndCols][rowsAndCols];
         this.numberOfMines = numberOfMines;
         this.initialized = false;
 
@@ -28,13 +28,17 @@ public class Board {
     }
 
     public Square getSquare(int row, int col){
-        return squaresList[row][col];
+        if (!isCoordinatesValid(row, col)) {
+            throw new IllegalArgumentException("Invalid coordinates");
+        }
+
+        return squares[row][col];
     }
 
     private void createSquareList() {
         for (int row = 0; row < this.rowsAndCols; row++) {
             for (int col = 0; col < this.rowsAndCols; col++) {
-                squaresList[row][col] = new Square();
+                squares[row][col] = new Square();
             }
         }
     }
@@ -53,8 +57,6 @@ public class Board {
         square.toggleFlag();
     }
 
-    /* Funktioner från uppgfiten */
-
     private void placeMines(int row, int col) {
         Random random = new Random();
 
@@ -63,8 +65,8 @@ public class Board {
             int tempCol = random.nextInt(0, this.rowsAndCols);
 
 
-            if (!squaresList[tempRow][tempCol].hasMine() && !(tempCol == col && tempRow == row)) {
-                squaresList[tempRow][tempCol].placeMine();
+            if (!squares[tempRow][tempCol].hasMine() && !(tempCol == col && tempRow == row)) {
+                squares[tempRow][tempCol].placeMine();
                 i++;
             }
         }
@@ -80,11 +82,6 @@ public class Board {
     }
 
     private List<Position> getAdjacentPositions(int row, int col) {
-
-        if (row < 0 || row >= rowsAndCols || col < 0 || col >= rowsAndCols ) {
-            throw new ArrayIndexOutOfBoundsException();
-        }
-
         List<Position> listOfAdjacentPositions = new ArrayList<>();
 
         for (int i = -1; i <= 1; i++) {
@@ -100,6 +97,10 @@ public class Board {
     }
 
     public void initializeBoard(int row, int col) {
+
+        if (!isCoordinatesValid(row, col)) {
+            throw new IllegalArgumentException("Row and col can not be negative or outside the board.");
+        }
 
         if (!initialized) {
             placeMines(row, col);
@@ -119,15 +120,16 @@ public class Board {
                 numberOfMines++;
             }
         }
-        squaresList[row][col].setNumberOfNearbyMines(numberOfMines);
+        squares[row][col].setNumberOfNearbyMines(numberOfMines);
     }
 
     public boolean reveal(int row, int col) {
-        Square square = getSquare(row, col);
 
         if (!initialized) {
             return false;
         }
+
+        Square square = getSquare(row, col);
 
         if (!square.reveal()) {
             return false;
@@ -165,5 +167,9 @@ public class Board {
             }
         }
         return numberOfSafeSquares;
+    }
+
+    private boolean isCoordinatesValid(int row, int col) {
+        return (row >= 0 && row < rowsAndCols) && (col >= 0 && col < rowsAndCols);
     }
 }

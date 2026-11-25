@@ -20,13 +20,13 @@ import se.minesweeper.model.Board;
 import se.minesweeper.model.Game;
 import se.minesweeper.model.Square;
 
-import java.util.Arrays;
+import java.util.Objects;
 
 public class GameView {
 
     private final Game game;
     private final GameController gameController;
-    private Button [][] buttonList;
+    private Button [][] buttons;
     private GridPane gridPane;
     private Label score;
     private Label status;
@@ -35,11 +35,11 @@ public class GameView {
     private Label time;
 
     public GameView(Game game, GameController gameController) {
-        this.game = game;
-        this.gameController = gameController;
+        this.game = Objects.requireNonNull(game, "Game cant be null");
+        this.gameController = Objects.requireNonNull(gameController, "GameController cant be null.");
     }
 
-    public VBox createView() throws Exception {
+    public VBox createView()  {
 
         VBox title = title();
         title.setAlignment(Pos.CENTER);
@@ -151,13 +151,13 @@ public class GameView {
     }
 
     private void placeButtons() {
-        this.buttonList = new Button[game.getBoard().getRowsAndCols()][game.getBoard().getRowsAndCols()];
+        this.buttons = new Button[game.getBoard().getRowsAndCols()][game.getBoard().getRowsAndCols()];
         Board board = game.getBoard();
         for (int row = 0; row < board.getRowsAndCols(); row++) {
             for (int col = 0; col < board.getRowsAndCols(); col++) {
                 Button button = createSquareButton(row, col);
                 gridPane.add(button, col , row);
-                buttonList[row][col] = button;
+                buttons[row][col] = button;
             }
         }
     }
@@ -165,7 +165,7 @@ public class GameView {
     public void updateBoard() {
         Board board = game.getBoard();
 
-        if (board.getRowsAndCols() != buttonList.length ) {
+        if (board.getRowsAndCols() != buttons.length ) {
             rebuildGrid();
         }
 
@@ -212,13 +212,12 @@ public class GameView {
     }
 
     private Button getSquareButton(int row, int col) {
-        return buttonList[row][col];
+        return buttons[row][col];
     }
 
     private void updateSquare(Button button, Square square, GameStatus gameStatus) {
 
         button.setText("");
-        button.setMinSize(40,40);
         button.getStyleClass().setAll("button", "square-hidden");
 
         if (gameStatus == GameStatus.WIN || gameStatus == GameStatus.LOST) {
@@ -231,13 +230,7 @@ public class GameView {
                 }
             } else if (square.isFlagged()) {
                 button.setText("⚑");
-                button.getStyleClass().setAll("button", "square-flag");
-                if (square.hasMine()) {
-                    button.getStyleClass().setAll("button", "square-green");
-                } else {
-                    button.getStyleClass().setAll("button", "square-red");
-                }
-
+                button.getStyleClass().setAll("button", "square-red");
             }
 
         } else if (square.isFlagged()) {
