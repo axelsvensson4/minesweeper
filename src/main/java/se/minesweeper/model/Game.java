@@ -12,10 +12,6 @@ public class Game {
         startGame(rowAndCols);
     }
 
-    public Board getBoard() {
-        return board;
-    }
-
     public void startGame(int rowsAndCols) {
         int numberOfMines = switch (rowsAndCols) {
             case 6 -> 5;
@@ -51,7 +47,6 @@ public class Game {
         checkGameStatus();
     }
 
-
     public void toggleFlag(int row, int col) {
         if (isGameOver()) {
             return;
@@ -60,17 +55,15 @@ public class Game {
         board.toggleFlag(row, col);
     }
 
-    public boolean isGameOver() {
-        return gameStatus == GameStatus.LOST || gameStatus == GameStatus.WIN;
-
-    }
-
     private void checkGameStatus(){
 
         if (getRemainingSafeSquares() == 0 && !isGameOver()) {
             setGameStatus(GameStatus.WIN);
         }
+    }
 
+    private boolean isGameOver() {
+        return gameStatus == GameStatus.LOST || gameStatus == GameStatus.WIN;
     }
 
     private void setGameStatus(GameStatus newStatus) {
@@ -78,7 +71,6 @@ public class Game {
         if (this.gameStatus == GameStatus.ACTIVE && (newStatus == GameStatus.LOST || newStatus == GameStatus.WIN)) {
             this.endTime = System.nanoTime();
         }
-
         this.gameStatus = newStatus;
     }
 
@@ -90,12 +82,6 @@ public class Game {
         return board.getNumberOfFlags();
     }
 
-
-    public GameStatus getGameStatus() {
-        return gameStatus;
-    }
-
-
     public long getGameTime() {
 
         if (gameStatus == GameStatus.NEW_GAME) {
@@ -103,9 +89,16 @@ public class Game {
         } else if (isGameOver()) {
             return (endTime-startTime) / 1_000_000_000;
         }
-
         return (System.nanoTime() - this.startTime) / 1_000_000_000;
-
     }
+
+    public Board getBoard() {
+        return board;
+    }
+
+    public GameStatus getGameStatus() {
+        return gameStatus;
+    }
+
 }
 

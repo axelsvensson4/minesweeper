@@ -13,7 +13,6 @@ public class GameController {
     }
 
     public void setOnGameChanged(Runnable callback) {
-
         onGameChanged = Objects.requireNonNull(callback, "Callback cant be null.");
     }
 
@@ -30,5 +29,4 @@ public class GameController {
         game.startGame(rowsAndCols);
         onGameChanged.run();
     }
-
 }
