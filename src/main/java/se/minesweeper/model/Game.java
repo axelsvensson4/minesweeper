@@ -12,23 +12,18 @@ public class Game {
         startGame(rowAndCols);
     }
 
-    public Board getBoard() {
-        return board;
-    }
-
     public void startGame(int rowsAndCols) {
-        this.startTime = 0;
-        this.endTime = 0;
-
         int numberOfMines = switch (rowsAndCols) {
             case 6 -> 5;
             case 9 -> 10;
             case 12 -> 16;
-            default -> 8;
+            default -> throw new IllegalArgumentException("Unsupported board size.");
         };
 
         this.board = new Board(rowsAndCols, numberOfMines);
         this.gameStatus = GameStatus.NEW_GAME;
+        this.startTime = 0;
+        this.endTime = 0;
     }
 
     public void revealSquare(int row, int col) {
@@ -38,7 +33,7 @@ public class Game {
             return;
         }
 
-        if (gameStatus.equals(GameStatus.NEW_GAME)) {
+        if (gameStatus == GameStatus.NEW_GAME) {
             board.initializeBoard(row, col);
             setGameStatus(GameStatus.ACTIVE);
             startTime = System.nanoTime();
@@ -52,7 +47,6 @@ public class Game {
         checkGameStatus();
     }
 
-
     public void toggleFlag(int row, int col) {
         if (isGameOver()) {
             return;
@@ -61,17 +55,15 @@ public class Game {
         board.toggleFlag(row, col);
     }
 
-    public boolean isGameOver() {
-        return gameStatus.equals(GameStatus.LOST) || gameStatus.equals(GameStatus.WIN);
-
-    }
-
     private void checkGameStatus(){
 
         if (getRemainingSafeSquares() == 0 && !isGameOver()) {
             setGameStatus(GameStatus.WIN);
         }
+    }
 
+    private boolean isGameOver() {
+        return gameStatus == GameStatus.LOST || gameStatus == GameStatus.WIN;
     }
 
     private void setGameStatus(GameStatus newStatus) {
@@ -79,8 +71,6 @@ public class Game {
         if (this.gameStatus == GameStatus.ACTIVE && (newStatus == GameStatus.LOST || newStatus == GameStatus.WIN)) {
             this.endTime = System.nanoTime();
         }
-
-
         this.gameStatus = newStatus;
     }
 
@@ -92,12 +82,6 @@ public class Game {
         return board.getNumberOfFlags();
     }
 
-
-    public GameStatus getGameStatus() {
-        return gameStatus;
-    }
-
-
     public long getGameTime() {
 
         if (gameStatus == GameStatus.NEW_GAME) {
@@ -105,9 +89,16 @@ public class Game {
         } else if (isGameOver()) {
             return (endTime-startTime) / 1_000_000_000;
         }
-
         return (System.nanoTime() - this.startTime) / 1_000_000_000;
-
-        }
     }
+
+    public Board getBoard() {
+        return board;
+    }
+
+    public GameStatus getGameStatus() {
+        return gameStatus;
+    }
+
+}
 

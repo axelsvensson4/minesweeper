@@ -3,7 +3,7 @@ package se.minesweeper.enums;
 public enum GameStatus {
     NEW_GAME ("New Game"),
     ACTIVE ("Active"),
-    LOST ("Lost"),
+    LOST ("Game Over"),
     WIN ("Win");
 
     private final String displayName;

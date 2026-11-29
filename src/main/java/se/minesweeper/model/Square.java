@@ -7,20 +7,36 @@ public class Square {
     private boolean revealed;
     private int numberOfNearbyMines;
 
-    public boolean hasMine() {
-        return mine;
-    }
-
-    public void placeMine(){
+    protected void placeMine(){
         this.mine = true;
     }
 
-    public void toggleFlag() {
+    protected void setNumberOfNearbyMines(int numberOfNearbyMines) {
+        if (numberOfNearbyMines > 8 || numberOfNearbyMines < 0) {
+            throw new IllegalArgumentException("The value needs to be between 0-8.");
+        }
+        if (this.hasMine()) {
+            return;
+        }
+        this.numberOfNearbyMines = numberOfNearbyMines;
+    }
+
+    protected boolean reveal() {
+        if (this.isFlagged() || this.isRevealed()) {
+            return false;
+        }
+        this.revealed = true;
+        return true;
+    }
+
+    protected void toggleFlag() {
         if (this.revealed) {
             return;
         }
         this.flag = !this.flag;
     }
+
+    public boolean hasMine() { return mine; }
 
     public boolean isFlagged() {
         return flag;
@@ -30,24 +46,8 @@ public class Square {
         return this.revealed;
     }
 
-    public boolean reveal() {
-        if (this.isFlagged() || this.isRevealed()) {
-            return false;
-        }
-        this.revealed = true;
-        return true;
-    }
-
     public int getNumberOfNearbyMines() {
         return numberOfNearbyMines;
     }
 
-
-    public void setNumberOfNearbyMines(int numberOfNearbyMines) {
-
-        if (numberOfNearbyMines > 8 || numberOfNearbyMines < 0) {
-            throw new IllegalArgumentException("Värdet måste vara mellan 0-8");
-        }
-        this.numberOfNearbyMines = numberOfNearbyMines;
-    }
 }

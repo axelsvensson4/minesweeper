@@ -10,7 +10,7 @@ import se.minesweeper.view.GameView;
 public class MinesweeperApplication extends Application {
 
     @Override
-    public void start(Stage stage) throws Exception {
+    public void start(Stage stage)  {
 
         Game game = new Game(9);
         GameController gameController = new GameController(game);
@@ -28,6 +28,4 @@ public class MinesweeperApplication extends Application {
         stage.setResizable(false);
         stage.show();
     }
-
-
 }
